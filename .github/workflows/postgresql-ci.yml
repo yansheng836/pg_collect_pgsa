@@ -47,7 +47,11 @@ jobs:
             pg_isready -U test_user -d test_db -h localhost -p 5432 && break
             sleep 2
           done
-          
+
+          # 打印实际 PostgreSQL 版本，便于确认运行环境
+          docker exec ${{ job.services.postgres.id }} psql -U test_user -d test_db -tAc "SELECT version();"
+          docker exec ${{ job.services.postgres.id }} psql -U test_user -d test_db -tAc "SHOW server_version;"
+
           # 创建监控账号 (PG10 需要特殊处理)
           if [ "${{ matrix.pg_version }}" -lt 12 ]; then
             docker exec ${{ job.services.postgres.id }} psql -U test_user -d test_db -c \

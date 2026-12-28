@@ -32,6 +32,10 @@ jobs:
 
       - name: Setup PostgreSQL permissions
         run: |
+          # 打印实际 PostgreSQL 版本，便于确认运行环境
+          docker exec ${{ job.services.postgres.id }} psql -U test_user -d test_db -tAc "SELECT version();"
+          docker exec ${{ job.services.postgres.id }} psql -U test_user -d test_db -tAc "SHOW server_version;"
+
           docker exec ${{ job.services.postgres.id }} psql -U test_user -d test_db -c \
             "CREATE USER pgsa_user WITH PASSWORD 'pgsa_pass'; \
              GRANT pg_read_all_stats TO pgsa_user;"

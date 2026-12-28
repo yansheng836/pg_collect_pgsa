@@ -8,6 +8,9 @@ on:
     paths:
       - '**.sh'
   workflow_dispatch:
+  schedule:
+    # 每月 1 日 00:00 UTC（北京时间 08:00）
+    - cron: '0 0 1 * *'
 
 jobs:
   shellcheck:
@@ -16,7 +19,7 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         
       - name: Install ShellCheck
         run: |

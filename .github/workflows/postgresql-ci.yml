@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    # 每月 1 日 00:00 UTC（北京时间 08:00），避免超过 90 天无运行记录导致历史被清理
+    - cron: '0 0 1 * *'
 
 jobs:
   multi-version-test:
@@ -35,7 +38,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Setup PostgreSQL ${{ matrix.pg_version }}
         run: |
@@ -107,7 +110,7 @@ jobs:
 
       - name: Archive logs
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pg${{ matrix.pg_version }}-logs
           path: |

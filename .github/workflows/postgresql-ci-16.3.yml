@@ -1,6 +1,9 @@
 name: PostgreSQL Session Collector CI for 16.3
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   integration-test:
